@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loker Jambi Siap Kerja</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #0d6efd;
+      --secondary-bg: #f4f7f6;
+    }
+    body {
+      background-color: var(--secondary-bg);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .hero-section {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+      color: white;
+      padding: 3rem 0;
+      border-radius: 0 0 1.5rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card-custom {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-custom:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    .badge-tipe {
+      font-size: 0.75rem;
+      padding: 0.4em 0.8em;
+      border-radius: 50rem;
+    }
+    .nav-pills .nav-link {
+      border-radius: 50rem;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+    }
+    .skill-tag {
+      background-color: #e9ecef;
+      color: #495057;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 2px 2px 2px 0;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Header / Hero -->
+  <header class="hero-section text-center shadow-sm">
+    <div class="container">
+      <h1 class="fw-bold mb-2"><i class="bi bi-briefcase-fill me-2"></i>Loker Jambi Siap Kerja</h1>
+      <p class="lead mb-4 opacity-90">Portal Karir & Database Talenta Lokal Provinsi Jambi</p>
+      <button class="btn btn-light text-primary fw-bold px-4 py-2 rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#modalDaftar">
+        <i class="bi bi-person-plus-fill me-1"></i> Daftar Sebagai Kandidat
+      </button>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="container mb-5">
+    
+    <!-- Navigasi Tab -->
+    <div class="d-flex justify-content-center mb-4">
+      <ul class="nav nav-pills bg-white p-2 rounded-pill shadow-sm" id="portalTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-lowongan" data-bs-toggle="pill" data-bs-target="#pane-lowongan" type="button" role="tab">
+            <i class="bi bi-building me-1"></i> Lowongan Aktif
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-kandidat" data-bs-toggle="pill" data-bs-target="#pane-kandidat" type="button" role="tab">
+            <i class="bi bi-people-fill me-1"></i> Database Kandidat
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tab-content" id="portalTabContent">
+      <!-- TAB 1: LOWONGAN AKTIF -->
+      <div class="tab-pane fade show active" id="pane-lowongan" role="tabpanel">
+        <!-- Pencarian Lowongan -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-8">
+            <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white">
+              <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="searchLowongan" class="form-control border-0 py-2" placeholder="Cari posisi, perusahaan, atau lokasi di Jambi..." onkeyup="filterLowongan()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Loader Lowongan -->
+        <div id="loaderLowongan" class="text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="text-muted mt-2">Memuat daftar lowongan terbaru...</p>
+        </div>
+
+        <!-- Container Kartu Lowongan -->
+        <div class="row g-4" id="containerLowongan"></div>
+      </div>
+
+      <!-- TAB 2: DATABASE KANDIDAT -->
+      <div class="tab-pane fade" id="pane-kandidat" role="tabpanel">
+        <!-- Pencarian Kandidat -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-8">
+            <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white">
+              <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="searchKandidat" class="form-control border-0 py-2" placeholder="Cari nama, posisi impian, keahlian, atau domisili..." onkeyup="filterKandidat()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Loader Kandidat -->
+        <div id="loaderKandidat" class="text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="text-muted mt-2">Memuat database kandidat...</p>
+        </div>
+
+        <!-- Container Kartu Kandidat -->
+        <div class="row g-4" id="containerKandidat"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-muted py-4 border-top bg-white mt-auto">
+    <small>&copy; 2026 Loker Jambi Siap Kerja. Menghubungkan Talenta & Perusahaan Jambi.</small>
+  </footer>
+
+  <!-- MODAL PENDAFTARAN KANDIDAT -->
+  <div class="modal fade" id="modalDaftar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0 pb-0 px-4 pt-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-badge me-2 text-primary"></i>Registrasi Kandidat Siap Kerja</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="formKandidat" onsubmit="submitFormKandidat(event)">
+          <div class="modal-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Nama Lengkap <span class="text-danger">*</span></label>
+                <input type="text" name="nama" class="form-control rounded-3" required placeholder="Contoh: Budi Santoso">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Nomor WhatsApp (Aktif) <span class="text-danger">*</span></label>
+                <input type="tel" name="wa" class="form-control rounded-3" required placeholder="Contoh: 6281234567890">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Email <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control rounded-3" required placeholder="email@contoh.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Posisi yang Diminati <span class="text-danger">*</span></label>
+                <input type="text" name="posisi" class="form-control rounded-3" required placeholder="Contoh: Admin / Kasir / Barista">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Pendidikan Terakhir <span class="text-danger">*</span></label>
+                <select name="pendidikan" class="form-select rounded-3" required>
+                  <option value="">Pilih Pendidikan...</option>
+                  <option value="SMA / SMK">SMA / SMK</option>
+                  <option value="D3">D3</option>
+                  <option value="S1">S1</option>
+                  <option value="S2">S2</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Domisili (Kecamatan/Kota) <span class="text-danger">*</span></label>
+                <input type="text" name="domisili" class="form-control rounded-3" required placeholder="Contoh: Telanaipura, Kota Jambi">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Keahlian / Skill (Pisahkan dengan koma) <span class="text-danger">*</span></label>
+                <input type="text" name="keahlian" class="form-control rounded-3" required placeholder="Contoh: Microsoft Excel, Kasir POS, Komunikasi">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Link CV / Portofolio (Google Drive / LinkedIn)</label>
+                <input type="url" name="linkCv" class="form-control rounded-3" placeholder="https://drive.google.com/...">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0 px-4 pb-4">
+            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" id="btnSubmitKandidat" class="btn btn-primary rounded-pill px-4 fw-semibold">
+              <i class="bi bi-send-fill me-1"></i> Kirim Profil
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- MODAL DETAIL LOWONGAN -->
+  <div class="modal fade" id="modalDetailLowongan" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0 pb-0">
+          <span id="detailTipe" class="badge bg-primary-subtle text-primary badge-tipe"></span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <h4 id="detailPosisi" class="fw-bold mb-1"></h4>
+          <p id="detailPerusahaan" class="text-primary fw-semibold mb-2"></p>
+          <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill me-1"></i><span id="detailLokasi"></span></p>
+          <hr>
+          <h6 class="fw-bold">Deskripsi & Kualifikasi:</h6>
+          <p id="detailDeskripsi" class="text-secondary" style="white-space: pre-line;"></p>
+
+          <!-- Blok tambahan: jalur kontak recruiter tanpa menampilkan data mentah -->
+          <div id="infoKontakRecruiter" class="mt-3 pt-3 border-top">
+            <h6 class="fw-bold mb-2">Jalur Kontak Recruiter:</h6>
+            <div class="row g-2 small">
+              <div class="col-6">
+                <div class="border rounded-3 p-2 bg-light d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-envelope me-1"></i>Email</span>
+                  <button type="button" id="btnInfoEmail" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="bukaKontakInfo('email')" disabled>Buka</button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="border rounded-3 p-2 bg-light d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-whatsapp me-1"></i>WA</span>
+                  <button type="button" id="btnInfoWa" class="btn btn-sm btn-outline-success py-0 px-2" onclick="bukaKontakInfo('wa')" disabled>Buka</button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="border rounded-3 p-2 bg-light d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-instagram me-1"></i>IG</span>
+                  <button type="button" id="btnInfoIg" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="bukaKontakInfo('ig')" disabled>Buka</button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="border rounded-3 p-2 bg-light d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-link-45deg me-1"></i>Link</span>
+                  <button type="button" id="btnInfoLink" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="bukaKontakInfo('link')" disabled>Buka</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0 px-4 pb-4">
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ==========================================
+    // KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT
+    // ==========================================
+    // Ganti dengan URL Web App hasil deploy GAS Anda agar berjalan di GitHub Pages
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec";
+
+    let dataLowonganGlobal = [];
+    let dataKandidatGlobal = [];
+
+    // Helper jembatan API: otomatis pakai google.script.run jika dibuka di GAS,
+    // atau pakai fetch() jika di-hosting di GitHub Pages
+    function callBackend(action, payload = {}) {
+      return new Promise((resolve, reject) => {
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+
+          if (action === 'getLowonganAktif') runner.getLowonganAktif();
+          else if (action === 'getDaftarKandidat') runner.getDaftarKandidat();
+          else if (action === 'getInfoKontakRecruiter') runner.getInfoKontakRecruiter(payload.id);
+          else if (action === 'bukaKanalRecruiter') runner.bukaKanalRecruiter(payload.id, payload.kanal);
+          else if (action === 'simpanKandidat') runner.simpanKandidat(payload.formData);
+        } else {
+          // Mode GitHub Pages (External Hosting via fetch POST)
+          fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action, ...payload })
+          })
+          .then(res => {
+            if (!res.ok) throw new Error('Gagal terhubung ke server GAS');
+            return res.json();
+          })
+          .then(resolve)
+          .catch(reject);
+        }
+      });
+    }
+
+    // Muat data saat halaman selesai dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLowongan();
+      loadKandidat();
+    });
+
+    // ==========================================
+    // 1. LOGIKA LOWONGAN
+    // ==========================================
+    function loadLowongan() {
+      document.getElementById('loaderLowongan').style.display = 'block';
+      document.getElementById('containerLowongan').innerHTML = '';
+
+      callBackend('getLowonganAktif')
+        .then((res) => {
+          document.getElementById('loaderLowongan').style.display = 'none';
+          dataLowonganGlobal = res || [];
+          renderLowongan(dataLowonganGlobal);
+        })
+        .catch((err) => {
+          document.getElementById('loaderLowongan').innerHTML = 
+            `<div class="alert alert-danger d-inline-block">${escapeHtml(err.message || 'Gagal memuat lowongan. Pastikan URL Web App GAS sudah diisi.')}</div>`;
+        });
+    }
+
+    function renderLowongan(list) {
+      const container = document.getElementById('containerLowongan');
+      if (!list || list.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+            Belum ada lowongan aktif yang sesuai pencarian.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-custom h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-primary-subtle text-primary badge-tipe">${escapeHtml(item.tipe || 'Full Time')}</span>
+              <small class="text-muted">#${escapeHtml(item.id)}</small>
+            </div>
+            <h5 class="fw-bold mb-1">${escapeHtml(item.posisi)}</h5>
+            <p class="text-primary fw-semibold mb-2">${escapeHtml(item.perusahaan)}</p>
+            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill me-1"></i>${escapeHtml(item.lokasi)}</p>
+            <p class="text-secondary small flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+              ${escapeHtml(item.deskripsi)}
+            </p>
+            <button class="btn btn-outline-primary btn-sm rounded-pill mt-3 fw-semibold" onclick="bukaDetailLowongan(${idx})">
+              Lihat Detail Lowongan
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterLowongan() {
+      const keyword = document.getElementById('searchLowongan').value.toLowerCase();
+      const filtered = dataLowonganGlobal.filter(item =>
+        String(item.posisi).toLowerCase().includes(keyword) ||
+        String(item.perusahaan).toLowerCase().includes(keyword) ||
+        String(item.lokasi).toLowerCase().includes(keyword) ||
+        String(item.tipe).toLowerCase().includes(keyword)
+      );
+      renderLowongan(filtered);
+    }
+
+    function bukaDetailLowongan(index) {
+      const keyword = document.getElementById('searchLowongan').value.toLowerCase();
+      const currentList = keyword ? dataLowonganGlobal.filter(item =>
+        String(item.posisi).toLowerCase().includes(keyword) ||
+        String(item.perusahaan).toLowerCase().includes(keyword) ||
+        String(item.lokasi).toLowerCase().includes(keyword) ||
+        String(item.tipe).toLowerCase().includes(keyword)
+      ) : dataLowonganGlobal;
+
+      const item = currentList[index];
+      if (!item) return;
+
+      document.getElementById('detailTipe').textContent = item.tipe || 'Full Time';
+      document.getElementById('detailPosisi').textContent = item.posisi;
+      document.getElementById('detailPerusahaan').textContent = item.perusahaan;
+      document.getElementById('detailLokasi').textContent = item.lokasi;
+      document.getElementById('detailDeskripsi').textContent = item.deskripsi;
+
+      muatKanalLowongan(item.id);
+
+      const modal = new bootstrap.Modal(document.getElementById('modalDetailLowongan'));
+      modal.show();
+    }
+
+    let idLowonganInfoAktif = null;
+
+    function muatKanalLowongan(id) {
+      idLowonganInfoAktif = id;
+      ['btnInfoEmail', 'btnInfoWa', 'btnInfoIg', 'btnInfoLink'].forEach(btnId => {
+        const el = document.getElementById(btnId);
+        if (el) el.disabled = true;
+      });
+
+      callBackend('getInfoKontakRecruiter', { id })
+        .then((res) => {
+          if (!res || !res.sukses || !res.kanal) return;
+          document.getElementById('btnInfoEmail').disabled = !res.kanal.email;
+          document.getElementById('btnInfoWa').disabled = !res.kanal.wa;
+          document.getElementById('btnInfoIg').disabled = !res.kanal.ig;
+          document.getElementById('btnInfoLink').disabled = !res.kanal.link;
+        })
+        .catch(() => {});
+    }
+
+    function bukaKontakInfo(kanal) {
+      if (!idLowonganInfoAktif) return;
+      callBackend('bukaKanalRecruiter', { id: idLowonganInfoAktif, kanal })
+        .then((res) => {
+          if (res && res.sukses && res.url) {
+            if (kanal === 'email') window.location.href = res.url;
+            else window.open(res.url, '_blank', 'noopener,noreferrer');
+          } else {
+            alert((res && res.pesan) || 'Kontak tidak tersedia.');
+          }
+        })
+        .catch(() => alert('Gagal membuka kontak recruiter.'));
+    }
+
+    // ==========================================
+    // 2. LOGIKA KANDIDAT
+    // ==========================================
+    function loadKandidat() {
+      document.getElementById('loaderKandidat').style.display = 'block';
+      document.getElementById('containerKandidat').innerHTML = '';
+
+      callBackend('getDaftarKandidat')
+        .then((res) => {
+          document.getElementById('loaderKandidat').style.display = 'none';
+          dataKandidatGlobal = res || [];
+          renderKandidat(dataKandidatGlobal);
+        })
+        .catch((err) => {
+          document.getElementById('loaderKandidat').innerHTML = 
+            `<div class="alert alert-danger d-inline-block">${escapeHtml(err.message || 'Gagal memuat kandidat.')}</div>`;
+        });
+    }
+
+    function renderKandidat(list) {
+      const container = document.getElementById('containerKandidat');
+      if (!list || list.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5 text-muted">
+            <i class="bi bi-person-x fs-1 d-block mb-2"></i>
+            Belum ada data kandidat yang sesuai pencarian.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(k => {
+        const skills = String(k.keahlian || '').split(',').map(s => s.trim()).filter(Boolean);
+        const skillHtml = skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('');
+        const waText = encodeURIComponent(`Halo ${k.nama}, kami melihat profil Anda di Loker Jambi Siap Kerja untuk posisi ${k.posisi}.`);
+        const cvButton = k.linkCv 
+          ? `<a href="${escapeHtml(k.linkCv)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="bi bi-file-earmark-text me-1"></i>CV</a>` 
+          : '';
+
+        return `
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-custom h-100 p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-success-subtle text-success badge-tipe">${escapeHtml(k.pendidikan)}</span>
+                <small class="text-muted">${escapeHtml(k.tanggal)}</small>
+              </div>
+              <h5 class="fw-bold mb-1">${escapeHtml(k.nama)}</h5>
+              <p class="text-primary fw-semibold mb-2">${escapeHtml(k.posisi)}</p>
+              <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill me-1"></i>${escapeHtml(k.domisili)}</p>
+              <div class="mb-3 flex-grow-1">
+                ${skillHtml}
+              </div>
+              <div class="d-flex gap-2 mt-auto pt-2 border-top">
+                <a href="https://wa.me/${escapeHtml(k.wa)}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm rounded-pill flex-grow-1 fw-semibold">
+                  <i class="bi bi-whatsapp me-1"></i> Hubungi WA
+                </a>
+                ${cvButton}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterKandidat() {
+      const keyword = document.getElementById('searchKandidat').value.toLowerCase();
+      const filtered = dataKandidatGlobal.filter(k =>
+        String(k.nama).toLowerCase().includes(keyword) ||
+        String(k.posisi).toLowerCase().includes(keyword) ||
+        String(k.keahlian).toLowerCase().includes(keyword) ||
+        String(k.pendidikan).toLowerCase().includes(keyword) ||
+        String(k.domisili).toLowerCase().includes(keyword)
+      );
+      renderKandidat(filtered);
+    }
+
+    // ==========================================
+    // 3. SIMPAN PENDAFTARAN KANDIDAT
+    // ==========================================
+    function submitFormKandidat(e) {
+      e.preventDefault();
+      const formEl = document.getElementById('formKandidat');
+      const btn = document.getElementById('btnSubmitKandidat');
+      const originalBtnText = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...`;
+
+      const formData = {
+        nama: formEl.nama.value.trim(),
+        wa: formEl.wa.value.trim(),
+        email: formEl.email.value.trim(),
+        posisi: formEl.posisi.value.trim(),
+        pendidikan: formEl.pendidikan.value,
+        keahlian: formEl.keahlian.value.trim(),
+        domisili: formEl.domisili.value.trim(),
+        linkCv: formEl.linkCv.value.trim()
+      };
+
+      callBackend('simpanKandidat', { formData })
+        .then((res) => {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnText;
+
+          if (res && res.sukses) {
+            alert(res.pesan);
+            formEl.reset();
+            bootstrap.Modal.getInstance(document.getElementById('modalDaftar')).hide();
+            loadKandidat();
+          } else {
+            alert((res && res.pesan) || 'Terjadi kesalahan saat menyimpan data.');
+          }
+        })
+        .catch((err) => {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnText;
+          alert('Gagal mengirim data: ' + (err.message || err));
+        });
+    }
+
+    // Helper keamanan XSS
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return '';
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
